@@ -1,23 +1,27 @@
-import logo from './logo.svg';
+import React from 'react';
+import { Container, Row, Col } from 'react-bootstrap';
+import NavbarComponent from './components/NavbarComponent';
+import ProfileCard from './components/ProfileCard';
+import ProgressSection from './components/ProgressSection';
+import CourseList from './components/CourseList';
 import './App.css';
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <NavbarComponent />
+      <Container className="mt-4">
+        <Row>
+          <Col md={4}>
+            <ProfileCard />
+          </Col>
+          <Col md={8}>
+            <ProgressSection />
+            <hr />
+            <CourseList />
+          </Col>
+        </Row>
+      </Container>
     </div>
   );
 }
